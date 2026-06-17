@@ -1,5 +1,9 @@
 # Network Connection Monitor
 
+🌐 **语言切换 | Language Switch:**
+- [中文](#network-connection-monitor)
+- [English](#english-version)
+
 增量出站连接监控脚本，用于实时监控系统中新增的网络出站连接。
 
 ## 功能特点
