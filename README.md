@@ -63,3 +63,65 @@ sudo ./monitor_outbound.sh -i 3 -p -f "firefox"
 ## License
 
 MIT
+
+---
+
+# English Version
+
+## Features
+
+- **Incremental Monitoring**: Only shows new connections, avoids duplicate output
+- **Memory Efficient**: Only saves the previous snapshot, pure in-memory comparison, no temporary files
+- **Color Output**: Terminal color highlighting for better readability
+- **Statistics**: Shows total new connections, number of processes involved, top 5 active processes
+- **Flexible Filtering**: Supports filtering by process name with regular expressions
+
+## Requirements
+
+- macOS or Linux
+- `zsh` shell
+- `lsof` command (usually pre-installed)
+- `sudo` privileges (required to access process connection information)
+
+## Usage
+
+```bash
+# Basic usage (default 2 second refresh)
+sudo ./monitor_outbound.sh
+
+# Specify refresh interval (5 seconds)
+sudo ./monitor_outbound.sh -i 5
+
+# Show full process path
+sudo ./monitor_outbound.sh -p
+
+# Filter specific process (e.g., only show Chrome)
+sudo ./monitor_outbound.sh -f "Chrome"
+
+# Combine options
+sudo ./monitor_outbound.sh -i 3 -p -f "firefox"
+```
+
+## Options
+
+| Option | Description |
+|--------|-------------|
+| `-i <seconds>` | Refresh interval (default: 2 seconds) |
+| `-p` | Show full process path |
+| `-s` | Show statistics (enabled by default) |
+| `-f <pattern>` | Filter by process name (regex) |
+| `-h` | Show help message |
+
+## Output Example
+
+```
+===== 增量出站连接监控（仅打印新增连接）| 按 Ctrl+C 停止 =====
+Time                  Process      PID      Destination Address     
+----------------------------------------------------------------------------------------------------
+2024-01-15 10:30:01  Chrome       1234     TCP 192.168.1.100:54321->93.184.216.34:443
+2024-01-15 10:30:03  Safari       5678     TCP 192.168.1.100:12345->17.178.96.59:443
+```
+
+## Stop Monitoring
+
+Press `Ctrl+C` to stop monitoring. The script will display statistics before exiting.
